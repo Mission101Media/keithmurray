@@ -52,8 +52,8 @@ Run the sync command before the first build in a fresh workspace. The script inc
 3. Set `HOST=0.0.0.0` and `NODE_VERSION=24` in Render’s environment settings. Render supplies `PORT`.
 4. Deploy and open the assigned `onrender.com` URL. You can connect a custom domain later through the service settings.
 
-The hosted demo uses the original instrumental loops. The supplied M4A is excluded from Git and served only when the local server binds to loopback. Artist Studio and library edits are browser-local and checkout remains a demo. Confirm artwork and artist permissions before sharing the public URL.
+The hosted demo opens the official “Get Lifted” video in the embedded player and includes the original instrumental loops. The supplied M4A is excluded from Git and served only when the local server binds to loopback. Artist Studio and library edits are browser-local and checkout remains a demo. Confirm artwork and artist permissions before sharing the public URL.
 
 ## Web hosting on Vercel
 
-Import the web repository in Vercel and keep the root directory at the repository root. `vercel.json` selects **Other**, runs `npm run build`, and serves `dist/`. Commit `vercel.json` and both `scripts/build-web.mjs` and `scripts/demo-audio.mjs` with the web files. The static build includes the generated instrumental loops and excludes the private M4A. No Node server or `HOST` variable is needed on Vercel.
+Import the web repository in Vercel and keep the root directory at the repository root. `vercel.json` selects **Other**, runs `npm run build`, and serves `dist/`. Commit `vercel.json` and both `scripts/build-web.mjs` and `scripts/demo-audio.mjs` with the web files. The static build uses the official “Get Lifted” video as its featured demo, includes the generated instrumental loops, and excludes the private M4A. No Node server or `HOST` variable is needed on Vercel.

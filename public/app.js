@@ -16,7 +16,12 @@ const keithDemo = {
   artist: 'Keith Murray', src: '/get-lifted-demo.m4a',
 };
 const privateDemoAvailable = document.documentElement.dataset.privateDemo !== 'unavailable';
-const demoTracks = () => tenantId === 'keith' && privateDemoAvailable ? [keithDemo, ...tracks] : tracks;
+const publicDemo = {
+  id: 'get-lifted-official', title: 'Get Lifted', artist: 'Keith Murray',
+  embed: videoEmbed(keithVideos.find(video => video.id === 'official-lifted').url) + '&autoplay=1',
+};
+const primaryDemo = privateDemoAvailable ? keithDemo : publicDemo;
+const demoTracks = () => tenantId === 'keith' ? [primaryDemo, ...tracks] : tracks;
 const nav = [['', 'Home'], ['music', 'Music'], ['videos', 'Videos'], ['store', 'Music Store'], ['merch', 'Merch Store'], ['vault', 'The Vault'], ['library', 'My Library']];
 const $ = (s) => document.querySelector(s);
 const h = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
@@ -91,7 +96,7 @@ function getTrack(id) {
   if (String(id).startsWith('purchase:')) return purchasedTracks().find(track => track.id === id);
   const imported = fan.imports.find(item => item.id === id);
   if (imported) return { ...imported, localFile:true, artist:'My audio files' };
-  if (id === keithDemo.id && tenantId === 'keith' && privateDemoAvailable) return keithDemo;
+  if (id === primaryDemo.id && tenantId === 'keith') return primaryDemo;
   if (typeof id === 'number') return tracks[id];
   for (const album of tenant.albums) {
     const recording = nativeTracks(album).find(item => item.id === id);
@@ -229,7 +234,7 @@ function trackRow(t, note) {
     button('Add to playlist', 'pick-playlist', t.id, 'outline') + icon(fan.favorites.includes(t.id) ? '♥' : '♡', 'Toggle favorite for ' + h(t.title), 'favorite', t.id) + '</div></div>';
 }
 function demoList() {
-  return demoTracks().map(t => trackRow(t, t.artist ? h(t.artist) + ' · Local demo track' : 'Original demo instrumental')).join('');
+  return demoTracks().map(t => trackRow(t, t.embed ? h(t.artist) + ' · Official music video' : t.artist ? h(t.artist) + ' · Local demo track' : 'Original demo instrumental')).join('');
 }
 function videoCard(video) {
   const poster = coverImage(video.poster);
@@ -462,7 +467,7 @@ async function play(id, preserveQueue = false) {
   const request = ++playbackRequest;
   if (track.embed) {
     closePanel();
-    if (!preserveQueue) queue = [id];
+    if (!preserveQueue) queue = id === publicDemo.id ? demoTracks().map(track => track.id) : [id];
     current = id;
     loaded = false;
     openProvider(track);
