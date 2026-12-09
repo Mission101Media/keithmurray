@@ -1,0 +1,10 @@
+{
+  "name": "mission-101-record-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build-web.mjs"
+  }
+}
